@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EnterQuest | Helpdesk Interno</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #f8fbff;
+      color: #071a33;
+      line-height: 1.6;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: #071a33;
+      color: #ffffff;
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .logo span {
+      color: #10c7d8;
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    nav a {
+      color: #dbeafe;
+      text-decoration: none;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #10c7d8;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #12c8d9, #008a96);
+      color: #ffffff;
+      padding: 14px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(18, 200, 217, 0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      margin-left: 10px;
+    }
+
+    .hero {
+      background:
+        radial-gradient(circle at top right, rgba(18, 200, 217, 0.22), transparent 35%),
+        linear-gradient(135deg, #071a33, #0b2147 60%, #0e3d5c);
+      color: #ffffff;
+      padding: 90px 0;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(18, 200, 217, 0.12);
+      border: 1px solid rgba(18, 200, 217, 0.45);
+      color: #75eaff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: 56px;
+      line-height: 1.05;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      color: #10c7d8;
+    }
+
+    .hero p {
+      font-size: 19px;
+      color: #d7e4f5;
+      max-width: 620px;
+      margin-bottom: 34px;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 28px;
+      padding: 28px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .phone {
+      background: #08162d;
+      border-radius: 30px;
+      padding: 24px;
+      border: 8px solid #0d244a;
+    }
+
+    .phone-header {
+      display: flex;
+      justify-content: space-between;
+      color: #ffffff;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .ticket {
+      background: #10264b;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .ticket strong {
+      display: block;
+      color: #ffffff;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-top: 6px;
+    }
+
+    .pendente {
+      background: #ffe58a;
+      color: #5c4400;
+    }
+
+    .andamento {
+      background: #16c7d8;
+      color: #04262a;
+    }
+
+    .concluido {
+      background: #7df2b0;
+      color: #06491f;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 38px;
+      margin-bottom: 12px;
+    }
+
+    .section-title p {
+      color: #5f6f86;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e4edf7;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 14px 35px rgba(7, 26, 51, 0.06);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 45px rgba(7, 26, 51, 0.12);
+    }
+
+    .icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: #e8fbfd;
+      color: #0097a7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #5f6f86;
+      margin-bottom: 14px;
+    }
+
+    .card ul {
+      list-style: none;
+      margin-top: 14px;
+    }
+
+    .card li {
+      margin-bottom: 8px;
+      color: #334155;
+      font-size: 15px;
+    }
+
+    .card li::before {
+      content: "✓";
+      color: #00a8b8;
+      font-weight: bold;
+      margin-right: 8px;
+    }
+
+    .dark-section {
+      background: #071a33;
+      color: #ffffff;
+    }
+
+    .dark-section .section-title p {
+      color: #c8d7ec;
+    }
+
+    .features .card {
+      min-height: 210px;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .dashboard-card {
+      background: #10264b;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .dashboard-card span {
+      color: #8ea4c9;
+      font-size: 13px;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+
+    .dashboard-card strong {
+      display: block;
+      font-size: 32px;
+      color: #10c7d8;
+      margin-top: 8px;
+    }
+
+    .dashboard-card.large {
+      grid-column: span 2;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    .flow-step {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 30px;
+      text-align: center;
+      border: 1px solid #e4edf7;
+      box-shadow: 0 14px 35px rgba(7, 26, 51, 0.06);
+    }
+
+    .chat-preview {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 26px;
+      box-shadow: 0 18px 45px rgba(7, 26, 51, 0.12);
+    }
+
+    .bubble {
+      padding: 14px 18px;
+      border-radius: 18px;
+      margin-bottom: 14px;
+      max-width: 80%;
+    }
+
+    .bot {
+      background: #e8fbfd;
+      color: #071a33;
+    }
+
+    .user {
+      background: #071a33;
+      color: #ffffff;
+      margin-left: auto;
+    }
+
+    .tech-tags {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .tech-tags span {
+      background: #ffffff;
+      border: 1px solid #dce8f5;
+      padding: 12px 18px;
+      border-radius: 999px;
+      color: #071a33;
+      font-weight: bold;
+    }
+
+    .final-cta {
+      text-align: center;
+      background: linear-gradient(135deg, #071a33, #0e3d5c);
+      color: #ffffff;
+      padding: 80px 20px;
+    }
+
+    .final-cta h2 {
+      font-size: 40px;
+      margin-bottom: 18px;
+    }
+
+    .final-cta p {
+      color: #d7e4f5;
+      margin-bottom: 28px;
+    }
+
+    footer {
+      background: #061225;
+      color: #b8c6d9;
+      padding: 35px 0;
+      text-align: center;
+    }
+
+    footer strong {
+      color: #ffffff;
+    }
+
+    @media (max-width: 900px) {
+      nav {
+        display: none;
+      }
+
+      .hero-content {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      .grid-3,
+      .grid-4,
+      .dashboard-grid,
+      .flow {
+        grid-template-columns: 1fr;
+      }
+
+      .dashboard-card.large {
+        grid-column: span 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container navbar">
+      <div class="logo">Enter<span>Quest</span></div>
+
+      <nav>
+        <a href="#problemas">Desafios</a>
+        <a href="#solucao">Solução</a>
+        <a href="#funcionalidades">Funcionalidades</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#tecnologia">Tecnologia</a>
+      </nav>
+
+      <a href="#solucao" class="btn">Conheça o projeto</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-content">
+      <div>
+        <span class="tag">Helpdesk interno • Mobile-first</span>
+
+        <h1>
+          Gestão de chamados mais
+          <span>simples, inteligente</span>
+          e eficiente.
+        </h1>
+
+        <p>
+          O EnterQuest conecta funcionários, técnicos e administradores em uma experiência completa de suporte interno, com chamados, dashboards, notificações, recompensas e chatbot integrado.
+        </p>
+
+        <a href="#funcionalidades" class="btn">Ver funcionalidades</a>
+        <a href="#tecnologia" class="btn btn-outline">Tecnologias</a>
+      </div>
+
+      <div class="hero-card">
+        <div class="phone">
+          <div class="phone-header">
+            <strong>Olá, usuário 👋</strong>
+            <span>EnterQuest</span>
+          </div>
+
+          <div class="ticket">
+            <strong>Troca de monitor</strong>
+            <span class="status andamento">Em andamento</span>
+          </div>
+
+          <div class="ticket">
+            <strong>Erro no sistema</strong>
+            <span class="status pendente">Pendente</span>
+          </div>
+
+          <div class="ticket">
+            <strong>Acesso ao computador</strong>
+            <span class="status concluido">Concluído</span>
+          </div>
+
+          <div class="ticket">
+            <strong>Pontos disponíveis</strong>
+            <span style="color:#10c7d8; font-size:24px; font-weight:bold;">25 pts</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="problemas">
+    <div class="container">
+      <div class="section-title">
+        <h2>Os desafios do suporte interno</h2>
+        <p>
+          Empresas precisam organizar solicitações, acompanhar atendimentos e dar mais visibilidade para gestores.
+        </p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <div class="icon">📋</div>
+          <h3>Chamados desorganizados</h3>
+          <p>Solicitações podem se perder quando não existe um fluxo claro de abertura e acompanhamento.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">⏱️</div>
+          <h3>Falta de acompanhamento</h3>
+          <p>Funcionários precisam saber se o chamado está pendente, em andamento ou concluído.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">📊</div>
+          <h3>Pouca visibilidade</h3>
+          <p>O Admin precisa visualizar resumos e identificar setores e categorias mais recorrentes.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🎁</div>
+          <h3>Baixo engajamento</h3>
+          <p>O sistema de pontos e recompensas incentiva o uso e a resolução dos chamados.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="solucao" class="dark-section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Uma solução para cada perfil</h2>
+        <p>
+          O EnterQuest separa as funções por tipo de usuário, criando uma experiência clara para cada papel.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon">👤</div>
+          <h3>Funcionário</h3>
+          <p>Abre chamados, acompanha o status, recebe notificações por e-mail e acessa a loja de recompensas.</p>
+          <ul>
+            <li>Abertura de chamados</li>
+            <li>Acompanhamento do status</li>
+            <li>Notificações por e-mail</li>
+            <li>Loja de recompensas</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="icon">🛠️</div>
+          <h3>Técnico</h3>
+          <p>Visualiza chamados, filtra solicitações, atualiza status e recebe pontos ao concluir atendimentos.</p>
+          <ul>
+            <li>Visualização de chamados</li>
+            <li>Filtros por status e setor</li>
+            <li>Atualização de status</li>
+            <li>Pontos ao concluir atendimentos</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="icon">⚙️</div>
+          <h3>Admin</h3>
+          <p>Gerencia usuários, dashboards, recompensas, pontuação e confirmação dos resgates.</p>
+          <ul>
+            <li>Gestão de usuários</li>
+            <li>Dashboard de chamados</li>
+            <li>Controle de recompensas</li>
+            <li>Confirmação de resgates</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="funcionalidades" class="features">
+    <div class="container">
+      <div class="section-title">
+        <h2>Funcionalidades do EnterQuest</h2>
+        <p>
+          Recursos desenvolvidos para organizar o atendimento interno e melhorar a experiência de suporte.
+        </p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <div class="icon">📝</div>
+          <h3>Abertura de chamados</h3>
+          <p>Funcionários podem registrar solicitações de suporte diretamente pelo app.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🔄</div>
+          <h3>Status do chamado</h3>
+          <p>Controle por Pendente, Em andamento e Concluído.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🔎</div>
+          <h3>Filtros</h3>
+          <p>Técnicos podem filtrar chamados por status e setor.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">📧</div>
+          <h3>Notificações por e-mail</h3>
+          <p>O funcionário recebe aviso quando o status do chamado muda.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">📊</div>
+          <h3>Dashboard Admin</h3>
+          <p>Resumo dos chamados, setores, categorias e períodos.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🎁</div>
+          <h3>Recompensas</h3>
+          <p>Funcionários e técnicos acumulam pontos e resgatam itens.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">✅</div>
+          <h3>Confirmação de entrega</h3>
+          <p>O Admin confirma o resgate para impedir reutilização do código.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🤖</div>
+          <h3>Chatbot integrado</h3>
+          <p>Assistente virtual com Botpress dentro do aplicativo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dashboard" class="dark-section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Dashboard para gestão dos chamados</h2>
+        <p>
+          O Admin acompanha informações essenciais para entender o fluxo de solicitações.
+        </p>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="dashboard-card">
+          <span>Total de chamados</span>
+          <strong>24</strong>
+        </div>
+
+        <div class="dashboard-card">
+          <span>Pendentes</span>
+          <strong>8</strong>
+        </div>
+
+        <div class="dashboard-card">
+          <span>Em andamento</span>
+          <strong>10</strong>
+        </div>
+
+        <div class="dashboard-card">
+          <span>Concluídos</span>
+          <strong>6</strong>
+        </div>
+
+        <div class="dashboard-card">
+          <span>Abertos hoje</span>
+          <strong>3</strong>
+        </div>
+
+        <div class="dashboard-card">
+          <span>Abertos na semana</span>
+          <strong>12</strong>
+        </div>
+
+        <div class="dashboard-card">
+          <span>Concluídos hoje</span>
+          <strong>2</strong>
+        </div>
+
+        <div class="dashboard-card">
+          <span>Concluídos no mês</span>
+          <strong>18</strong>
+        </div>
+
+        <div class="dashboard-card large">
+          <span>Setor com mais chamados</span>
+          <strong>Informática</strong>
+        </div>
+
+        <div class="dashboard-card large">
+          <span>Categoria mais recorrente</span>
+          <strong>Acesso a sistemas</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="recompensas">
+    <div class="container">
+      <div class="section-title">
+        <h2>Sistema de recompensas</h2>
+        <p>
+          O EnterQuest transforma ações do sistema em pontos, criando mais engajamento para funcionários e técnicos.
+        </p>
+      </div>
+
+      <div class="flow">
+        <div class="flow-step">
+          <div class="icon" style="margin: 0 auto 18px;">⚡</div>
+          <h3>Ação no sistema</h3>
+          <p>Funcionários abrem chamados e técnicos concluem atendimentos.</p>
+        </div>
+
+        <div class="flow-step">
+          <div class="icon" style="margin: 0 auto 18px;">⭐</div>
+          <h3>Geração de pontos</h3>
+          <p>O Admin define quantos pontos cada ação vale.</p>
+        </div>
+
+        <div class="flow-step">
+          <div class="icon" style="margin: 0 auto 18px;">🎁</div>
+          <h3>Resgate com código</h3>
+          <p>O usuário resgata recompensas e o Admin confirma a entrega.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="chatbot" class="dark-section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Assistente virtual integrado</h2>
+        <p>
+          O app conta com um chatbot Botpress para orientar usuários e facilitar o acesso às informações.
+        </p>
+      </div>
+
+      <div class="chat-preview">
+        <div class="bubble bot">Olá! Como posso ajudar você no EnterQuest?</div>
+        <div class="bubble user">Quero saber como acompanho meu chamado.</div>
+        <div class="bubble bot">Acesse “Visualizar Chamados” para ver o status da sua solicitação.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tecnologia">
+    <div class="container">
+      <div class="section-title">
+        <h2>Tecnologia por trás do projeto</h2>
+        <p>
+          O EnterQuest integra aplicativo mobile, back-end e serviços em nuvem para criar um ecossistema completo de helpdesk interno.
+        </p>
+      </div>
+
+      <div class="tech-tags">
+        <span>Android Java</span>
+        <span>Spring Boot</span>
+        <span>Firebase Firestore</span>
+        <span>Retrofit</span>
+        <span>JavaMailSender</span>
+        <span>Botpress</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="container">
+      <h2>EnterQuest: suporte interno com mais controle, agilidade e inovação.</h2>
+      <p>Uma solução desenvolvida para organizar processos e melhorar a experiência de atendimento interno.</p>
+      <a 
+  href="https://wa.me/5515991214315?text=Olá!%20Tenho%20interesse%20no%20EnterQuest%20e%20gostaria%20de%20fazer%20um%20orçamento."
+  target="_blank"
+  class="btn">
+  Faça seu orçamento
+</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p><strong>EnterQuest</strong> — Sistema de helpdesk interno.</p>
+      <p>© 2026 EnterQuest. Projeto acadêmico desenvolvido para organização de chamados e suporte interno.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
